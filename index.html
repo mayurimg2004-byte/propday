@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Amy ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<!-- Romantic Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@800&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  height:100vh;
+  overflow:hidden;
+  font-family:'Playfair Display', serif;
+  color:white;
+
+  /* REDDISH LOVE AESTHETIC BACKGROUND */
+  background:
+    radial-gradient(circle at top left, rgba(255,182,193,0.6), transparent 55%),
+    radial-gradient(circle at bottom right, rgba(255,105,180,0.6), transparent 55%),
+    linear-gradient(135deg, #ff4d6d, #c9184a, #ff758f);
+}
+
+/* SLIDES */
+.slide{
+  display:none;
+  height:100vh;
+  width:100%;
+  padding:30px;
+  text-align:center;
+  justify-content:center;
+  align-items:center;
+  flex-direction:column;
+}
+
+.slide.active{
+  display:flex;
+}
+
+/* TEXT */
+.big{
+  font-size:2.8rem;
+  font-weight:800;
+  text-shadow:0 6px 25px rgba(0,0,0,0.4);
+}
+
+.cursive{
+  font-family:'Dancing Script', cursive;
+  font-size:3.6rem;
+  margin-bottom:10px;
+}
+
+/* BUTTONS */
+.buttons{
+  margin-top:40px;
+  position:relative;
+}
+
+button{
+  padding:14px 38px;
+  font-size:1.2rem;
+  font-weight:700;
+  border-radius:40px;
+  border:none;
+  cursor:pointer;
+}
+
+.yes{
+  background:white;
+  color:#c9184a;
+}
+
+.no{
+  background:transparent;
+  color:white;
+  border:2px solid white;
+  position:absolute;
+  left:150px;
+}
+
+/* BONK */
+.bonk{
+  font-size:3.2rem;
+  animation:shake 0.4s infinite;
+}
+
+@keyframes shake{
+  0%{transform:translateX(0);}
+  25%{transform:translateX(-10px);}
+  50%{transform:translateX(10px);}
+  75%{transform:translateX(-10px);}
+  100%{transform:translateX(0);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- SLIDES -->
+<div class="slide active">
+  <div class="big">I don’t want perfect.</div>
+</div>
+
+<div class="slide">
+  <div class="cursive">🍰</div>
+  <div class="big">I want you.</div>
+</div>
+
+<div class="slide">
+  <div class="big">Today.</div>
+</div>
+
+<div class="slide">
+  <div class="big">Tomorrow.</div>
+</div>
+
+<div class="slide">
+  <div class="big">Always.</div>
+</div>
+
+<div class="slide" id="proposal">
+  <div class="big">Will you be mine, Amy? 💍</div>
+  <div class="buttons">
+    <button class="yes" onclick="yesClick()">YES 💖</button>
+    <button class="no" id="noBtn">NO 😏</button>
+  </div>
+</div>
+
+<div class="slide" id="bonk">
+  <div class="bonk">👊💥</div>
+  <div class="big">Wrong choice 😌</div>
+</div>
+
+<div class="slide" id="final">
+  <div class="cursive">Forever ♾️</div>
+  <div class="big">Mrs Amit Always love you❤️</div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let current = 0;
+let locked = false;
+
+/* Tap anywhere to go next */
+document.addEventListener('click', (e)=>{
+  if(e.target.tagName === 'BUTTON') return;
+  if(locked) return;
+
+  if(current < slides.length - 1){
+    slides[current].classList.remove('active');
+    current++;
+    slides[current].classList.add('active');
+  }
+});
+
+/* NO button runs away */
+const noBtn = document.getElementById('noBtn');
+noBtn.addEventListener('mouseenter', ()=>{
+  if(locked) return;
+  noBtn.style.transform =
+    `translate(${Math.random()*200-100}px, ${Math.random()*200-100}px)`;
+});
+
+/* If NO clicked */
+noBtn.addEventListener('click', ()=>{
+  if(locked) return;
+
+  slides[current].classList.remove('active');
+  document.getElementById('bonk').classList.add('active');
+
+  setTimeout(()=>{
+    document.getElementById('bonk').classList.remove('active');
+    slides[current].classList.add('active');
+  },1200);
+});
+
+/* YES locks forever */
+function yesClick(){
+  locked = true;
+  slides[current].classList.remove('active');
+  document.getElementById('final').classList.add('active');
+}
+</script>
+
+</body>
+</html>
